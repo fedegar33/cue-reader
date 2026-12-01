@@ -110,7 +110,8 @@ kbd { font-family: inherit; font-size: 12px; line-height: 1.6; color: var(--seco
 .markdown :not(pre) > code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78em; color: var(--accent); background: var(--accent-subtle); border-radius: 4px; padding: 2px 5px; box-decoration-break: clone; }
 .markdown img { max-width: 100%; height: auto; border-radius: 5px; outline: 1px solid #ffffff1a; outline-offset: -1px; }
 :root[data-theme="light"] .markdown img { outline-color: #0000001a; }
-.cue-do .markdown { color: var(--secondary); font-size: calc(var(--spoken-size) * .64); line-height: 1.7; letter-spacing: 0; }
+.cue-do .markdown { color: var(--secondary); line-height: 1.7; letter-spacing: 0; }
+.cue-do .markdown, .cue-decision .markdown { font-size: calc(var(--spoken-size) * .64); }
 .cue-do .markdown li { margin-bottom: .2em; }
 .cue-code .markdown { font-size: var(--code-size); }
 .cue-free .markdown { font-size: calc(var(--spoken-size) * .85); }
