@@ -63,7 +63,9 @@ kbd { font-family: inherit; font-size: 12px; line-height: 1.6; color: var(--seco
 .reader-toolbar { position: relative; height: 54px; flex-shrink: 0; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 7px clamp(16px, 2.5vw, 48px); }
 .icon-button { min-width: 40px; min-height: 40px; border-radius: 6px; color: var(--muted); }
 .icon-button:hover { background: var(--surface-raised); }
-.import-script-button { margin-right: auto; }
+.toolbar-script { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: calc(50% - 70px); margin-right: auto; }
+.import-script-button { flex-shrink: 0; }
+.toolbar-card-title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-wrap: nowrap; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--text); }
 .font-toggle { font-size: 18px; letter-spacing: -.8px; }
 .font-menu { position: relative; }
 .font-panel { position: absolute; right: 0; top: 46px; width: 186px; padding: 14px; z-index: 10; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 8px 30px #00000030; }
@@ -78,8 +80,6 @@ kbd { font-family: inherit; font-size: 12px; line-height: 1.6; color: var(--seco
 .reader-main:focus { outline: none; }
 .reader-container { width: 100%; }
 .cue-card { min-height: calc(100dvh - 100px); }
-.card-heading { margin-bottom: 28px; }
-.card-heading h1 { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.25; font-weight: 550; letter-spacing: -.8px; margin: 0; }
 .cue-sections { display: flex; flex-direction: column; gap: 26px; }
 .cue-section { --cue-color: var(--secondary); display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: start; gap: 20px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--cue-color) 60%, transparent); border-left: 3px solid var(--cue-color); border-radius: 8px; background: color-mix(in srgb, var(--cue-color) 8%, var(--bg)); }
 .cue-label { padding-top: 8px; }
@@ -189,7 +189,7 @@ textarea::placeholder, input::placeholder { color: var(--muted); opacity: .75; }
   .reader-toolbar { gap: 4px; height: 52px; }
   .reader-progress { gap: 12px; font-size: 16px; }
   .reader-main { padding-top: 8px; }
-  .card-heading { margin-bottom: 24px; }
+  .toolbar-card-title { font-size: 14px; }
   .cue-section { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
   .cue-label { padding-top: 0; }
   .cue-sections { gap: 24px; }

@@ -13,9 +13,6 @@ const cueInfo = {
 
 export function CardView({ card, theme, checks, onCheck }: { card: CueCard; theme: 'dark' | 'light'; checks: Record<string, boolean>; onCheck: (key: string, value: boolean) => void }) {
   return <article className="cue-card" aria-labelledby="card-title">
-    <div className="card-heading">
-      <h1 id="card-title">{card.title}</h1>
-    </div>
     <div className="cue-sections">{card.sections.length ? card.sections.map((section, i) => {
       const label = cueInfo[section.kind];
       return <section key={i} className={`cue-section cue-${section.kind.toLowerCase()}`} aria-label={label || 'Notes'}>

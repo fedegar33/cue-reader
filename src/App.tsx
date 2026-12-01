@@ -62,7 +62,10 @@ export default function App() {
   return <div className="app-shell" style={{ '--spoken-size': `${state.fontSize / 16}rem`, '--code-size': `${state.fontSize * .65 / 16}rem` } as CSSProperties}>
     <a className="skip-link" href="#script">Skip to script</a>
     <header className="reader-toolbar">
-      <button className="icon-button import-script-button" aria-label="Import script" title="Import script (I)" onClick={() => { setFontOpen(false); setImportOpen(true); }}><Upload size={18} /></button>
+      <div className="toolbar-script">
+        <button className="icon-button import-script-button" aria-label="Import script" title="Import script (I)" onClick={() => { setFontOpen(false); setImportOpen(true); }}><Upload size={18} /></button>
+        {card && <h1 id="card-title" className="toolbar-card-title" title={card.title}>{card.title}</h1>}
+      </div>
       <div className="font-menu" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFontOpen(false); }}>
         <button className="icon-button font-toggle" aria-label="Text size" title="Text size" aria-expanded={fontOpen} aria-controls="font-panel" onClick={() => setFontOpen(open => !open)}>Aa</button>
         {fontOpen && <div id="font-panel" className="font-panel" role="group" aria-label="Text size controls">
