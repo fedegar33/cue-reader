@@ -17,7 +17,7 @@ export function CardView({ card, theme, checks, onCheck }: { card: CueCard; them
       const label = cueInfo[section.kind];
       return <section key={i} className={`cue-section cue-${section.kind.toLowerCase()}`} aria-label={label || 'Notes'}>
         {label && <div className="cue-label"><span>{label}</span></div>}
-        <div className="markdown"><MarkdownContent markdown={section.markdown} theme={theme} prefix={`${card.id}:${i}`} checks={checks} onCheck={onCheck} /></div>
+        <div className="markdown"><MarkdownContent markdown={section.markdown} theme={theme} prefix={`${card.id}:${i}`} checks={checks} onCheck={onCheck} codeFileHeaders={section.kind === 'CODE'} /></div>
       </section>;
     }) : <p className="muted">This card is blank. Continue when you're ready.</p>}</div>
   </article>;

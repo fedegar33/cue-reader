@@ -108,6 +108,7 @@ kbd { font-family: inherit; font-size: 12px; line-height: 1.6; color: var(--seco
 .markdown > :first-child { margin-top: 0; }
 .markdown hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
 .markdown :not(pre) > code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78em; color: var(--accent); background: var(--accent-subtle); border-radius: 4px; padding: 2px 5px; box-decoration-break: clone; }
+.markdown :not(pre) > code.inline-file-path { font-weight: 600; background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 .markdown img { max-width: 100%; height: auto; border-radius: 5px; outline: 1px solid #ffffff1a; outline-offset: -1px; }
 :root[data-theme="light"] .markdown img { outline-color: #0000001a; }
 .cue-do .markdown { color: var(--secondary); line-height: 1.7; letter-spacing: 0; }
@@ -124,6 +125,10 @@ kbd { font-family: inherit; font-size: 12px; line-height: 1.6; color: var(--seco
 .markdown th, .markdown td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; }
 .markdown th { background: var(--surface-raised); }
 .code-block { min-width: 0; border-radius: 6px; background: var(--code-bg); box-shadow: var(--ring); overflow: hidden; }
+.code-block + .code-block { margin-top: 18px; }
+.code-file-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; background: var(--surface-raised); border-bottom: 1px solid var(--line); }
+.code-file-path { min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.12em; font-weight: 600; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.code-file-part { flex-shrink: 0; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--secondary); background: var(--bg); }
 .code-toolbar { padding: 0 14px; min-height: 37px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); letter-spacing: .2px; }
 .code-toolbar button { font-size: 11px; min-height: 36px; padding: 0 2px; }
 .code-block pre { margin: 0; padding: 14px 0; font-size: var(--code-size); line-height: 1.7; letter-spacing: 0; overflow: auto; tab-size: 2; }
