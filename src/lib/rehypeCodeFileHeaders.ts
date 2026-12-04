@@ -14,7 +14,7 @@ function readFileHeader(heading: Element) {
 
 /** Attach a file heading only to its immediately following code block.
  * Working on the parsed tree keeps header-like text inside fences untouched.
- * This plugin is enabled only for CODE cue sections.
+ * This plugin is enabled for CODE, SHOW and EDIT cue blocks.
  */
 export function rehypeCodeFileHeaders() {
   return (tree: Root) => {

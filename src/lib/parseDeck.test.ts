@@ -8,15 +8,15 @@ describe('parseDeck', () => {
     const deck = parseDeck('# Deck Title\n\n## 00B — Cheat Sheet\n> Phase 2: Unify Pricing · ~11:50\n\n### SAY\nHello **world**.\n### DO\n- Click here\n---\n## 02 — Done\n### VERIFY\nIt worked.');
     expect(deck.title).toBe('Deck Title');
     expect(deck.cards).toHaveLength(2);
-    expect(deck.cards[0]).toMatchObject({ number: '00B', title: 'Cheat Sheet', phase: 'Phase 2: Unify Pricing', time: '~11:50', sections: [{ kind: 'SAY', markdown: 'Hello **world**.' }, { kind: 'DO', markdown: '- Click here' }] });
-    expect(deck.cards[1].sections[0].kind).toBe('VERIFY');
+    expect(deck.cards[0]).toMatchObject({ number: '00B', title: 'Cheat Sheet', phase: 'Phase 2: Unify Pricing', time: '~11:50', blocks: [{ type: 'SAY', markdown: 'Hello **world**.' }, { type: 'DO', markdown: '- Click here' }] });
+    expect(deck.cards[1].blocks[0].type).toBe('VERIFY');
   });
 
   it('ignores dividers, headings and comment-like text inside backtick fences', () => {
     const code = '```ts\nconst note = "<!-- keep -->";\n---\n## Fake card\n### SAY\n```';
     const deck = parseDeck(`## 01 — First\n### CODE\n${code}\n---\n## 02 — Second`);
     expect(deck.cards).toHaveLength(2);
-    expect(deck.cards[0].sections).toEqual([{ kind: 'CODE', markdown: code }]);
+    expect(deck.cards[0].blocks).toMatchObject([{ type: 'CODE', markdown: code }]);
   });
 
   it('supports tilde fences, longer fences, and shorter or mismatched inner fences', () => {
@@ -29,12 +29,12 @@ describe('parseDeck', () => {
   it('ignores multiline and inline HTML comments outside code', () => {
     const deck = parseDeck('# My Deck\n<!--\n---\n## Hidden\n### SAY\n-->\n## 01 — Visible\n### SAY\nHello <!-- invisible -->there.');
     expect(deck.cards).toHaveLength(1);
-    expect(deck.cards[0].sections[0].markdown).toBe('Hello there.');
+    expect(deck.cards[0].blocks[0].markdown).toBe('Hello there.');
   });
 
   it('preserves free content, task lists, unknown headings and repeated sections', () => {
     const deck = parseDeck('## 01 — Checklist\nFree text\n- [ ] Audio\n### SAY\nFirst\n### Notes\nA note\n### SAY\nSecond');
-    expect(deck.cards[0].sections).toEqual([{ kind: 'FREE', markdown: 'Free text\n- [ ] Audio' }, { kind: 'SAY', markdown: 'First' }, { kind: 'FREE', markdown: '### Notes\nA note' }, { kind: 'SAY', markdown: 'Second' }]);
+    expect(deck.cards[0].blocks).toMatchObject([{ type: 'FREE', markdown: 'Free text\n- [ ] Audio' }, { type: 'SAY', markdown: 'First' }, { type: 'FREE', markdown: '### Notes\nA note' }, { type: 'SAY', markdown: 'Second' }]);
   });
 
   it('handles CRLF, BOM, indented fences, trailing dividers and empty decks', () => {
@@ -56,17 +56,19 @@ describe('parseDeck', () => {
   it('parses the minimal starter deck', () => {
     const deck = parseDeck(exampleMarkdown);
     expect(deck.cards).toHaveLength(4);
-    expect(deck.cards[2].sections.map(s => s.kind)).toEqual(['DECISION', 'CODE', 'VERIFY']);
+    expect(deck.cards[2].blocks.map(s => s.type)).toEqual(['DECISION', 'CODE', 'VERIFY']);
   });
 
   it('parses every card in the supplied LedgerCart script as data', () => {
     const markdown = readFileSync(new URL('../../public/ledgercart-reconciliation.md', import.meta.url), 'utf8');
     const deck = parseDeck(markdown);
     expect(deck.title).toBe('LedgerCart Billing Reconciliation (Part 1)');
-    expect(deck.cards).toHaveLength(52);
-    expect(deck.cards.slice(0, 3).map(card => card.number)).toEqual(['00A', '00B', '01']);
+    expect(deck.cards).toHaveLength(51);
+    expect(deck.references).toHaveLength(1);
+    expect(deck.cards.slice(0, 2).map(card => card.number)).toEqual(['00A', '01']);
+    expect(deck.references[0].number).toBe('00B');
     expect(deck.cards.at(-1)?.number).toBe('50');
-    expect(deck.cards.flatMap(c => c.sections).filter(s => s.kind === 'CODE').length).toBeGreaterThan(20);
-    expect(deck.cards[0].sections[0].markdown).toContain('- [ ]');
+    expect(deck.cards.flatMap(c => c.blocks).filter(s => s.type === 'CODE').length).toBeGreaterThan(20);
+    expect(deck.cards[0].blocks[0].markdown).toContain('- [ ]');
   });
 });
